@@ -8,6 +8,7 @@ import qs.Widgets
 import qs.Services
 import qs.Modules.Plugins
 import qs.Modals.FileBrowser
+import qs.DCommon.Widgets
 
 PluginSettings {
     id: root
@@ -90,7 +91,7 @@ PluginSettings {
             anchors.verticalCenter: parent.verticalCenter
         }
 
-        DankDropdown {
+        DDropdown {
             width: parent.width - root.settingLabelWidth - Theme.spacingM
             options: [
                 MpvPaperI18n.tr("English", "mpvpaper"),
@@ -123,7 +124,7 @@ PluginSettings {
             anchors.verticalCenter: parent.verticalCenter
         }
 
-        DankToggle {
+        DToggle {
             anchors.verticalCenter: parent.verticalCenter
             checked: root.sameOnAllMonitors
 
@@ -157,7 +158,7 @@ PluginSettings {
             Behavior on opacity { NumberAnimation { duration: Theme.shortDuration } }
         }
 
-        DankDropdown {
+        DDropdown {
             width: parent.width - root.settingLabelWidth - Theme.spacingM
             visible: !root.sameOnAllMonitors
             options: root.monitors
@@ -354,7 +355,7 @@ PluginSettings {
                     }
                 }
 
-                DankIcon {
+                DIcon {
                     anchors.centerIn: parent
                     name: "movie"
                     size: 32
@@ -389,7 +390,7 @@ PluginSettings {
                     visible: removeMouseArea.containsMouse
                     z: 100
 
-                    DankIcon {
+                    DIcon {
                         anchors.centerIn: parent
                         name: "close"
                         size: 16
@@ -413,19 +414,19 @@ PluginSettings {
         width: parent.width
         spacing: Theme.spacingM
 
-        DankButton {
+        DButton {
             text: MpvPaperI18n.tr("Add Video", "mpvpaper")
             width: (parent.width - Theme.spacingM * 2) / 3
             onClicked: openSystemFilePicker()
         }
 
-        DankButton {
+        DButton {
             text: MpvPaperI18n.tr("Add Folder", "mpvpaper")
             width: (parent.width - Theme.spacingM * 2) / 3
             onClicked: openSystemDirectoryPicker()
         }
 
-        DankButton {
+        DButton {
             text: MpvPaperI18n.tr("Clear List", "mpvpaper")
             width: (parent.width - Theme.spacingM * 2) / 3
             enabled: getPlaylist().length > 0
@@ -457,7 +458,7 @@ PluginSettings {
             anchors.verticalCenter: parent.verticalCenter
         }
 
-        DankDropdown {
+        DDropdown {
             id: hwdecDropdown
             width: parent.width - root.settingLabelWidth - Theme.spacingM
             options: ["auto", "no", "vaapi", "vdpau", "nvdec"]
@@ -485,7 +486,7 @@ PluginSettings {
             anchors.verticalCenter: parent.verticalCenter
         }
 
-        DankDropdown {
+        DDropdown {
             id: panscanDropdown
             width: parent.width - root.settingLabelWidth - Theme.spacingM
             options: [
@@ -534,7 +535,7 @@ PluginSettings {
             anchors.verticalCenter: parent.verticalCenter
         }
 
-        DankSlider {
+        DSlider {
             id: volumeSlider
             width: parent.width - root.settingLabelWidth - Theme.spacingM - volumeValueText.width - Theme.spacingM
             minimum: 0
@@ -584,7 +585,7 @@ PluginSettings {
             anchors.verticalCenter: parent.verticalCenter
         }
 
-        DankDropdown {
+        DDropdown {
             id: lockBehaviorDropdown
             width: parent.width - root.settingLabelWidth - Theme.spacingM
             options: [
@@ -621,7 +622,7 @@ PluginSettings {
             anchors.verticalCenter: parent.verticalCenter
         }
 
-        DankToggle {
+        DToggle {
             id: pauseOnFullscreenToggle
             anchors.verticalCenter: parent.verticalCenter
 
@@ -654,7 +655,7 @@ PluginSettings {
                 anchors.verticalCenter: parent.verticalCenter
             }
 
-            DankDropdown {
+            DDropdown {
                 id: restartIntervalDropdown
                 width: parent.width - root.settingLabelWidth - Theme.spacingM
                 options: [
@@ -742,7 +743,7 @@ PluginSettings {
                 }
             }
 
-            DankToggle {
+            DToggle {
                 id: disableUserScriptsToggle
                 anchors.verticalCenter: parent.verticalCenter
                 onToggled: isChecked => {
@@ -772,7 +773,7 @@ PluginSettings {
             wrapMode: Text.WordWrap
         }
 
-        DankTextField {
+        DTextField {
             id: customMpvOptionsField
             width: parent.width
             placeholderText: "profile=..."

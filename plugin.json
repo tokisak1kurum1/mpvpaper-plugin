@@ -12,7 +12,7 @@
     },
     "settings": "./MpvPaperSettings.qml",
     "icon": "movie",
-    "requires_dms": ">=1.6.2",
+    "requires_dms": ">=2.0.0",
     "dependencies": ["mpvpaper", "ffmpeg"],
     "permissions": [
         "settings_read",

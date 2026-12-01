@@ -5,6 +5,7 @@ import Quickshell.Io
 import qs.Common
 import qs.Services
 import qs.Modules.Plugins
+import qs.DCommon.Common
 
 PluginComponent {
     id: root
@@ -141,7 +142,7 @@ PluginComponent {
         onTriggered: root.niriPauseSocketResetting = false
     }
 
-    DankSocket {
+    DSocket {
         id: niriPauseSocket
         path: Quickshell.env("NIRI_SOCKET") || ""
         connected: root.niriPauseTrackingActive
