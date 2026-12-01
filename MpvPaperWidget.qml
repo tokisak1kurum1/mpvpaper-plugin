@@ -8,6 +8,7 @@ import qs.Common
 import qs.Widgets
 import qs.Modules.Plugins
 import qs.Modals.FileBrowser
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -178,8 +179,8 @@ PluginComponent {
         }
     }
 
-    horizontalBarPill: Component { DankIcon { name: "movie"; size: root.iconSize; color: Theme.primary } }
-    verticalBarPill: Component { DankIcon { name: "movie"; size: root.iconSize; color: Theme.primary } }
+    horizontalBarPill: Component { DIcon { name: "movie"; size: root.iconSize; color: Theme.primary } }
+    verticalBarPill: Component { DIcon { name: "movie"; size: root.iconSize; color: Theme.primary } }
 
     Component {
         id: popoutBody
@@ -244,7 +245,7 @@ PluginComponent {
 
                             Item { Layout.fillWidth: true }
 
-                            DankActionButton {
+                            DActionButton {
                                 iconName: "close"
                                 iconSize: 18
                                 buttonSize: 32
@@ -280,7 +281,7 @@ PluginComponent {
                                     id: sameAllRow
                                     anchors.centerIn: parent
                                     spacing: Theme.spacingXS
-                                    DankIcon { name: "linked_services"; size: 16; color: root.sameOnAllMonitors ? Theme.primary : Theme.surfaceText; anchors.verticalCenter: parent.verticalCenter }
+                                    DIcon { name: "linked_services"; size: 16; color: root.sameOnAllMonitors ? Theme.primary : Theme.surfaceText; anchors.verticalCenter: parent.verticalCenter }
                                     StyledText {
                                         text: MpvPaperI18n.tr("All", "mpvpaper")
                                         font.pixelSize: Theme.fontSizeSmall
@@ -328,7 +329,7 @@ PluginComponent {
                                     anchors.leftMargin: Theme.spacingS
                                     anchors.rightMargin: Theme.spacingS
 
-                                    DankActionButton { iconName: "chevron_left"; iconSize: 18; buttonSize: 30; enabled: !root.sameOnAllMonitors; onClicked: root.cycleMonitor(-1) }
+                                    DActionButton { iconName: "chevron_left"; iconSize: 18; buttonSize: 30; enabled: !root.sameOnAllMonitors; onClicked: root.cycleMonitor(-1) }
                                     StyledText {
                                         Layout.fillWidth: true
                                         text: root.sameOnAllMonitors ? MpvPaperI18n.tr("All Monitors", "mpvpaper") : (root.selectedMonitor || MpvPaperI18n.tr("No Monitors", "mpvpaper"))
@@ -337,7 +338,7 @@ PluginComponent {
                                         elide: Text.ElideRight
                                         wrapMode: Text.NoWrap
                                     }
-                                    DankActionButton { iconName: "chevron_right"; iconSize: 18; buttonSize: 30; enabled: !root.sameOnAllMonitors; onClicked: root.cycleMonitor(1) }
+                                    DActionButton { iconName: "chevron_right"; iconSize: 18; buttonSize: 30; enabled: !root.sameOnAllMonitors; onClicked: root.cycleMonitor(1) }
                                 }
                             }
                         }
@@ -434,7 +435,7 @@ PluginComponent {
                                             }
                                         }
                                     }
-                                    DankIcon { anchors.centerIn: parent; name: "movie"; size: 24; color: Theme.primary; visible: thumbnailImage.status !== Image.Ready }
+                                    DIcon { anchors.centerIn: parent; name: "movie"; size: 24; color: Theme.primary; visible: thumbnailImage.status !== Image.Ready }
                                     MouseArea {
                                         anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                                         onClicked: {
@@ -457,7 +458,7 @@ PluginComponent {
                             anchors.centerIn: parent
                             spacing: Theme.spacingS
 
-                            DankActionButton {
+                            DActionButton {
                                 iconName: "chevron_left"
                                 iconSize: 18
                                 buttonSize: 32
@@ -477,7 +478,7 @@ PluginComponent {
                                 verticalAlignment: Text.AlignVCenter
                             }
 
-                            DankActionButton {
+                            DActionButton {
                                 iconName: "chevron_right"
                                 iconSize: 18
                                 buttonSize: 32
@@ -487,7 +488,7 @@ PluginComponent {
                             }
                         }
 
-                        DankActionButton {
+                        DActionButton {
                             anchors.right: parent.right
                             anchors.verticalCenter: parent.verticalCenter
                             iconName: "folder_open"
@@ -503,7 +504,7 @@ PluginComponent {
         }
     }
 
-    DankPopout {
+    DPopout {
         id: mpvPaperPopout
         layerNamespace: "dms:plugins:mpvpaper"
         popupWidth: root.popoutWidth
